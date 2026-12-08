@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee Trivia</title>
+<meta name="claude:search" content="A trivia quiz game styled like a lit theatre marquee. Pick a category or a mix, answer ten multiple-choice questions against a 20-second clock, use a 50/50 lifeline, and build streaks for bonus points. Ends with a scorecard and a review of every answer. Also known as a quiz game, pub quiz or general knowledge challenge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful game night, a touch of showbiz glamour
+   IDEA: a theatre marquee sign whose lit board holds the question
+   PICTURE: the bulb-framed board itself, with a draining clock ring
+   COLOUR and TYPE: theatre red field, warm cream board, electric teal accent; Bowlby One + DM Sans
+   LAYOUT: modest title strip, the board centred and large, answers in a 2x2 grid that stacks on phones */
+:root{color-scheme:light dark;
+  --bg:light-dark(#8e1326,#3a0710);--bg2:light-dark(#6d0c1c,#26040a);
+  --board:light-dark(#fff6e3,#1d1418);--ink:light-dark(#2a0a10,#fbeedd);--soft:light-dark(#7a5a55,#c9b2a8);
+  --bulb:#ffd66b;--acc:#11c5b5;--acc-ink:#04312d;--good:#16a36b;--bad:#d8384a;--line:light-dark(#ecd9b8,#3e2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 70% at 50% 0%,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 8px;color:#fff6e3}
+.logo{font:400 clamp(26px,5vw,40px)/1.05 "Bowlby One",Impact,sans-serif;letter-spacing:.01em;margin:0;
+  text-shadow:0 0 18px rgba(255,214,107,.55)}
+.top p{margin:0;opacity:.85;font-size:15px}
+main{max-width:980px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.marquee{position:relative;padding:22px;border-radius:26px;background:#2b0408;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 3px #c9962f}
+.marquee::before{content:"";position:absolute;inset:7px;border-radius:20px;pointer-events:none;
+  background:radial-gradient(circle,var(--bulb) 0 4px,rgba(255,214,107,.25) 5px,transparent 7px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:10px;
+  animation:chase 1.6s steps(2) infinite}
+@keyframes chase{50%{filter:brightness(.55)}}
+@media(prefers-reduced-motion:reduce){.marquee::before{animation:none}.opt,.fill{transition:none!important}}
+.board{position:relative;background:var(--board);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:440px}
+h2{font:400 clamp(28px,4.4vw,44px)/1.08 "Bowlby One",Impact,sans-serif;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.label{font-weight:700;font-size:14px;margin:18px 0 8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--board);border-color:var(--ink)}
+.go{margin-top:26px;min-height:52px;padding:12px 30px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);
+  font:400 20px/1 "Bowlby One",Impact,sans-serif;box-shadow:0 6px 0 #0a8378}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #0a8378}
+.best{margin-top:16px;font-size:14px;color:var(--soft)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px;font-size:15px}
+.hud b{font-size:17px}
+.prog{flex:1 1 160px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.clock{position:relative;width:58px;height:58px;flex:none}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:18px}
+.fill{transition:stroke-dashoffset 1s linear,stroke .3s}
+.cat{display:inline-block;font-size:14px;font-weight:700;color:var(--acc-ink);background:var(--acc);padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.q{font:700 clamp(21px,3vw,28px)/1.25 "DM Sans",sans-serif;margin:0 0 22px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;text-align:left;border-radius:14px;
+  border:2px solid var(--line);background:light-dark(#fff,#2a1e23);color:var(--ink);font-size:17px;transition:transform .15s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc)}
+.opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--line);font:700 14px "DM Sans"}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.ghost{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.ghost:disabled{opacity:.4;cursor:default}
+.note{flex:1 1 220px;margin:0;font-weight:500;min-height:1.5em}
+.note.ok{color:var(--good)}.note.no{color:var(--bad)}
+.big{font:400 clamp(56px,12vw,104px)/1 "Bowlby One",Impact,sans-serif;margin:6px 0 4px;color:var(--bg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0 20px;color:var(--soft)}
+.stats b{color:var(--ink);font-size:20px;display:block}
+.review{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
+.review li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
+.review li::before{position:absolute;left:4px;top:12px;font-weight:700;font-size:18px}
+.review li.y::before{content:"✓";color:var(--good)}.review li.n::before{content:"✗";color:var(--bad)}
+.review small{display:block;color:var(--soft);font-size:14px}
+.foot{text-align:center;color:#fff6e3;opacity:.7;font-size:13px;margin-top:18px}
+@media(max-width:600px){.marquee{padding:14px;border-radius:20px}.board{min-height:0}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}}
+</style>
+</head>
+<body>
+<header class="top"><h1 class="logo">Marquee Trivia</h1><p>Ten questions. Twenty seconds each. One 50/50.</p></header>
+<main><div class="marquee"><section class="board" id="board" aria-live="polite"></section></div>
+<p class="foot">Keys 1 to 4 answer, F uses 50/50, Enter moves on.</p></main>
+<script>
+{
+const Q=[
+["Science","What is the chemical symbol for gold?","Au","Ag","Gd","Go"],
+["Science","Which planet has the most known moons as of 2025?","Saturn","Jupiter","Uranus","Neptune"],
+["Science","What gas do plants absorb from the air for photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],
+["Science","How many bones are in an adult human body?","206","186","212","230"],
+["Science","What is the hardest natural substance?","Diamond","Quartz","Graphite","Topaz"],
+["Science","What particle carries a negative electric charge?","Electron","Proton","Neutron","Photon"],
+["Science","At sea level, water boils at what temperature in Fahrenheit?","212°F","100°F","180°F","232°F"],
+["Science","Which organ produces insulin?","Pancreas","Liver","Kidney","Spleen"],
+["Science","What is the speed of light in a vacuum, roughly?","300,000 km/s","30,000 km/s","3,000,000 km/s","150,000 km/s"],
+["Science","Which element has atomic number 1?","Hydrogen","Helium","Lithium","Carbon"],
+["History","In which year did the Berlin Wall fall?","1989","1991","1985","1979"],
+["History","Who was the first person to walk on the Moon?","Neil Armstrong","Buzz Aldrin","Yuri Gagarin","John Glenn"],
+["History","Which ancient wonder stood in Alexandria?","The Lighthouse","The Colossus","The Hanging Gardens","The Mausoleum"],
+["History","The Magna Carta was sealed in which year?","1215","1066","1492","1312"],
+["History","Which civilisation built Machu Picchu?","Inca","Aztec","Maya","Olmec"],
+["History","Who was the first President of the United States?","George Washington","John Adams","Thomas Jefferson","Abraham Lincoln"],
+["History","The Titanic sank in which year?","1912","1905","1921","1915"],
+["History","Which empire was ruled by Suleiman the Magnificent?","Ottoman","Mughal","Byzantine","Persian"],
+["History","In which country did the Industrial Revolution begin?","Great Britain","Germany","France","United States"],
+["History","Who painted the ceiling of the Sistine Chapel?","Michelangelo","Raphael","Leonardo da Vinci","Donatello"],
+["Geography","What is the largest ocean on Earth?","Pacific","Atlantic","Indian","Arctic"],
+["Geography","What is the capital of Australia?","Canberra","Sydney","Melbourne","Perth"],
+["Geography","Which river flows through Cairo?","Nile","Tigris","Euphrates","Jordan"],
+["Geography","Mount Kilimanjaro is in which country?","Tanzania","Kenya","Uganda","Ethiopia"],
+["Geography","Which country has the most people as of 2025?","India","China","United States","Indonesia"],
+["Geography","What is the smallest country in the world by area?","Vatican City","Monaco","San Marino","Liechtenstein"],
+["Geography","Which desert is the largest hot desert?","Sahara","Arabian","Gobi","Kalahari"],
+["Geography","What is the capital of Canada?","Ottawa","Toronto","Vancouver","Montreal"],
+["Geography","Which continent is the Atacama Desert on?","South America","Africa","Asia","Australia"],
+["Geography","Which sea lies between Saudi Arabia and Africa?","Red Sea","Arabian Sea","Black Sea","Dead Sea"],
+["Arts","Who wrote 'Romeo and Juliet'?","William Shakespeare","Charles Dickens","Jane Austen","Christopher Marlowe"],
+["Arts","Which artist cut off part of his own ear?","Vincent van Gogh","Pablo Picasso","Claude Monet","Salvador Dalí"],
+["Arts","How many keys does a standard piano have?","88","76","92","64"],
+["Arts","Which composer wrote 'The Four Seasons'?","Antonio Vivaldi","Johann Sebastian Bach","Wolfgang Amadeus Mozart","George Frideric Handel"],
+["Arts","Who wrote 'One Hundred Years of Solitude'?","Gabriel García Márquez","Jorge Luis Borges","Isabel Allende","Mario Vargas Llosa"],
+["Arts","The 'Mona Lisa' hangs in which museum?","The Louvre","The Prado","The Uffizi","The British Museum"],
+["Arts","Which Japanese art form folds paper into shapes?","Origami","Ikebana","Haiku","Kabuki"],
+["Arts","Who wrote the novel '1984'?","George Orwell","Aldous Huxley","Ray Bradbury","H. G. Wells"],
+["Arts","Which instrument has 47 strings and pedals?","Concert harp","Cello","Lute","Sitar"],
+["Arts","Who painted 'The Starry Night'?","Vincent van Gogh","Edvard Munch","Paul Cézanne","Henri Matisse"],
+["Sports","How many players are on a football (soccer) team on the field?","11","10","9","12"],
+["Sports","Which country hosted the 2016 Summer Olympics?","Brazil","China","United Kingdom","Japan"],
+["Sports","In tennis, what is a score of zero called?","Love","Nil","Duck","Zip"],
+["Sports","How many rings are on the Olympic flag?","5","4","6","7"],
+["Sports","Which sport uses the term 'birdie'?","Golf","Tennis","Cricket","Baseball"],
+["Sports","How long is a marathon, roughly?","42.2 km","40 km","45.5 km","38.6 km"],
+["Sports","In basketball, how many points is a shot from beyond the arc?","3","2","4","1"],
+["Sports","Which country won the first FIFA World Cup in 1930?","Uruguay","Brazil","Italy","Argentina"],
+["Sports","How many squares are on a chessboard?","64","81","49","72"],
+["Sports","In which sport would you perform a 'slam dunk'?","Basketball","Volleyball","Rugby","Handball"],
+["Nature","What is the largest mammal on Earth?","Blue whale","African elephant","Fin whale","Giraffe"],
+["Nature","How many legs does a spider have?","8","6","10","12"],
+["Nature","What is a baby kangaroo called?","Joey","Kit","Cub","Pup"],
+["Nature","Which bird is known for its colourful tail display?","Peacock","Flamingo","Parrot","Toucan"],
+["Nature","What is the fastest land animal?","Cheetah","Pronghorn","Lion","Greyhound"],
+["Nature","Which tree produces acorns?","Oak","Maple","Birch","Beech"],
+["Nature","How many hearts does an octopus have?","3","1","2","4"],
+["Nature","What do bees collect from flowers to make honey?","Nectar","Pollen","Sap","Dew"],
+["Nature","Which animal is known as the 'ship of the desert'?","Camel","Horse","Donkey","Llama"],
+["Nature","What is the tallest type of grass?","Bamboo","Sugarcane","Papyrus","Pampas grass"]
+];
+const CATS=["Mix","Science","History","Geography","Arts","Sports","Nature"];
+const TIME=20,LEN=10,b=document.getElementById('board');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cat=store.get('mt-cat','Mix'),g=null,timer=null;
+
+function home(){
+  clearInterval(timer);g=null;
+  const best=store.get('mt-best',{});
+  const bt=best[cat]!=null?`Your best in ${esc(cat)}: <b>${best[cat]}</b> points`:'No best score in this category yet.';
+  b.innerHTML=`<h2>Lights up. Pick your stage.</h2>
+  <p class="lead">Answer fast for more points, and keep a streak going for a bonus. You get one 50/50 per game to clear away two wrong answers.</p>
+  <div class="label" id="cl">Category</div>
+  <div class="chips" role="group" aria-labelledby="cl">${CATS.map(c=>`<button class="chip" data-c="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}</div>
+  <button class="go" id="go">Start the show</button>
+  <p class="best">${bt}</p>`;
+  b.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{cat=x.dataset.c;store.set('mt-cat',cat);home()});
+  b.querySelector('#go').onclick=start;
+}
+
+function start(){
+  const pool=cat==='Mix'?Q:Q.filter(q=>q[0]===cat);
+  g={qs:shuf(pool).slice(0,LEN).map(q=>({cat:q[0],text:q[1],ans:q[2],opts:shuf(q.slice(2))})),i:0,score:0,streak:0,maxStreak:0,fifty:true,log:[]};
+  ask();
+}
+
+function ask(){
+  const q=g.qs[g.i];g.left=TIME;g.done=false;g.hidden=[];
+  const C=2*Math.PI*24;
+  b.innerHTML=`<div class="hud">
+    <span>Question <b>${g.i+1}</b> of ${g.qs.length}</span>
+    <div class="prog" aria-hidden="true"><i style="width:${g.i/g.qs.length*100}%"></i></div>
+    <span>Score <b id="sc">${g.score}</b></span><span>Streak <b>${g.streak}</b></span>
+    <div class="clock" aria-label="Time left"><svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="none" stroke="var(--line)" stroke-width="6"/>
+    <circle class="fill" id="ring" cx="28" cy="28" r="24" fill="none" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><span id="t">${TIME}</span></div>
+  </div>
+  <span class="cat">${esc(q.cat)}</span>
+  <p class="q">${esc(q.text)}</p>
+  <div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}"><kbd>${k+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+  <div class="row"><button class="ghost" id="ff" ${g.fifty?'':'disabled'}>50/50</button><p class="note" id="note"></p><button class="go" id="nx" hidden>${g.i+1<g.qs.length?'Next':'See results'}</button></div>`;
+  b.querySelectorAll('.opt').forEach(x=>x.onclick=()=>pick(+x.dataset.k));
+  b.querySelector('#ff').onclick=fifty;
+  b.querySelector('#nx').onclick=next;
+  const ring=b.querySelector('#ring'),t=b.querySelector('#t');
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    g.left--;t.textContent=g.left;
+    ring.style.strokeDashoffset=C*(1-g.left/TIME);
+    if(g.left<=5)ring.style.stroke='var(--bad)';
+    if(g.left<=0)pick(-1);
+  },1000);
+  b.querySelector('.opt').focus({preventScroll:true});
+}
+
+function fifty(){
+  if(!g.fifty||g.done)return;g.fifty=false;
+  const q=g.qs[g.i];
+  const wrong=shuf(q.opts.map((o,k)=>k).filter(k=>q.opts[k]!==q.ans)).slice(0,2);
+  g.hidden=wrong;
+  wrong.forEach(k=>{const o=b.querySelector(`.opt[data-k="${k}"]`);o.classList.add('gone');o.disabled=true});
+  b.querySelector('#ff').disabled=true;
+}
+
+function pick(k){
+  if(g.done)return;g.done=true;clearInterval(timer);
+  const q=g.qs[g.i],ok=k>=0&&q.opts[k]===q.ans;
+  let pts=0;
+  if(ok){g.streak++;g.maxStreak=Math.max(g.maxStreak,g.streak);pts=100+g.left*5+(g.streak>=3?50:0);g.score+=pts}
+  else g.streak=0;
+  g.log.push({q:q.text,ans:q.ans,you:k>=0?q.opts[k]:null,ok,pts});
+  b.querySelectorAll('.opt').forEach(o=>{o.disabled=true;const v=q.opts[+o.dataset.k];
+    if(v===q.ans)o.classList.add('right');else if(+o.dataset.k===k)o.classList.add('wrong')});
+  b.querySelector('#ff').disabled=true;
+  b.querySelector('#sc').textContent=g.score;
+  const n=b.querySelector('#note');
+  n.className='note '+(ok?'ok':'no');
+  n.textContent=ok?`Correct! +${pts} points${g.streak>=3?' with streak bonus':''}.`:k<0?`Time's up. The answer was ${q.ans}.`:`Not quite. The answer was ${q.ans}.`;
+  const nx=b.querySelector('#nx');nx.hidden=false;nx.focus({preventScroll:true});
+}
+
+function next(){g.i++;g.i<g.qs.length?ask():results()}
+
+function results(){
+  clearInterval(timer);
+  const right=g.log.filter(l=>l.ok).length,best=store.get('mt-best',{}),prev=best[cat];
+  const isBest=prev==null||g.score>prev;if(isBest){best[cat]=g.score;store.set('mt-best',best)}
+  const line=right===g.log.length?'A perfect show. Take a bow.':right>=7?'Standing ovation.':right>=4?'Solid performance.':'The understudy has a lot to learn.';
+  b.innerHTML=`<h2>${line}</h2>
+  <div class="big">${g.score}</div>
+  <div class="stats"><span><b>${right} / ${g.log.length}</b>correct</span><span><b>${g.maxStreak}</b>best streak</span>
+  <span><b>${isBest?'New best!':prev}</b>${isBest?'in '+esc(cat):'previous best in '+esc(cat)}</span></div>
+  <div class="row" style="margin:0 0 22px"><button class="go" id="again" style="margin:0">Play again</button><button class="ghost" id="menu">Change category</button></div>
+  <ul class="review">${g.log.map(l=>`<li class="${l.ok?'y':'n'}">${esc(l.q)}<small>${l.ok?`${esc(l.ans)}, +${l.pts}`:`Answer: ${esc(l.ans)}. ${l.you?'You said '+esc(l.you)+'.':'Ran out of time.'}`}</small></li>`).join('')}</ul>`;
+  b.querySelector('#again').onclick=start;b.querySelector('#menu').onclick=home;
+}
+
+document.addEventListener('keydown',e=>{
+  if(!g||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(!g.done&&/^[1-4]$/.test(e.key)){const k=+e.key-1;if(!g.hidden.includes(k))pick(k)}
+  else if(!g.done&&(e.key==='f'||e.key==='F'))fifty();
+});
+home();
+}
+</script>
+</body>
+</html>
