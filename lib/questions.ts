@@ -1,0 +1,73 @@
+export type Category = "Science" | "History" | "Geography" | "Arts" | "Sports" | "Nature";
+
+export type Question = {
+  category: Category;
+  text: string;
+  /** The first choice is the correct answer. */
+  choices: [string, string, string, string];
+};
+
+export const CATEGORIES: Category[] = ["Science", "History", "Geography", "Arts", "Sports", "Nature"];
+
+export const QUESTIONS: Question[] = [
+  { category: "Science", text: "What is the chemical symbol for gold?", choices: ["Au", "Ag", "Gd", "Go"] },
+  { category: "Science", text: "Which planet has the most known moons as of 2025?", choices: ["Saturn", "Jupiter", "Uranus", "Neptune"] },
+  { category: "Science", text: "What gas do plants absorb from the air for photosynthesis?", choices: ["Carbon dioxide", "Oxygen", "Nitrogen", "Hydrogen"] },
+  { category: "Science", text: "How many bones are in an adult human body?", choices: ["206", "186", "212", "230"] },
+  { category: "Science", text: "What is the hardest natural substance?", choices: ["Diamond", "Quartz", "Graphite", "Topaz"] },
+  { category: "Science", text: "What particle carries a negative electric charge?", choices: ["Electron", "Proton", "Neutron", "Photon"] },
+  { category: "Science", text: "At sea level, water boils at what temperature in Fahrenheit?", choices: ["212°F", "100°F", "180°F", "232°F"] },
+  { category: "Science", text: "Which organ produces insulin?", choices: ["Pancreas", "Liver", "Kidney", "Spleen"] },
+  { category: "Science", text: "What is the speed of light in a vacuum, roughly?", choices: ["300,000 km/s", "30,000 km/s", "3,000,000 km/s", "150,000 km/s"] },
+  { category: "Science", text: "Which element has atomic number 1?", choices: ["Hydrogen", "Helium", "Lithium", "Carbon"] },
+  { category: "History", text: "In which year did the Berlin Wall fall?", choices: ["1989", "1991", "1985", "1979"] },
+  { category: "History", text: "Who was the first person to walk on the Moon?", choices: ["Neil Armstrong", "Buzz Aldrin", "Yuri Gagarin", "John Glenn"] },
+  { category: "History", text: "Which ancient wonder stood in Alexandria?", choices: ["The Lighthouse", "The Colossus", "The Hanging Gardens", "The Mausoleum"] },
+  { category: "History", text: "The Magna Carta was sealed in which year?", choices: ["1215", "1066", "1492", "1312"] },
+  { category: "History", text: "Which civilisation built Machu Picchu?", choices: ["Inca", "Aztec", "Maya", "Olmec"] },
+  { category: "History", text: "Who was the first President of the United States?", choices: ["George Washington", "John Adams", "Thomas Jefferson", "Abraham Lincoln"] },
+  { category: "History", text: "The Titanic sank in which year?", choices: ["1912", "1905", "1921", "1915"] },
+  { category: "History", text: "Which empire was ruled by Suleiman the Magnificent?", choices: ["Ottoman", "Mughal", "Byzantine", "Persian"] },
+  { category: "History", text: "In which country did the Industrial Revolution begin?", choices: ["Great Britain", "Germany", "France", "United States"] },
+  { category: "History", text: "Who painted the ceiling of the Sistine Chapel?", choices: ["Michelangelo", "Raphael", "Leonardo da Vinci", "Donatello"] },
+  { category: "Geography", text: "What is the largest ocean on Earth?", choices: ["Pacific", "Atlantic", "Indian", "Arctic"] },
+  { category: "Geography", text: "What is the capital of Australia?", choices: ["Canberra", "Sydney", "Melbourne", "Perth"] },
+  { category: "Geography", text: "Which river flows through Cairo?", choices: ["Nile", "Tigris", "Euphrates", "Jordan"] },
+  { category: "Geography", text: "Mount Kilimanjaro is in which country?", choices: ["Tanzania", "Kenya", "Uganda", "Ethiopia"] },
+  { category: "Geography", text: "Which country has the most people as of 2025?", choices: ["India", "China", "United States", "Indonesia"] },
+  { category: "Geography", text: "What is the smallest country in the world by area?", choices: ["Vatican City", "Monaco", "San Marino", "Liechtenstein"] },
+  { category: "Geography", text: "Which desert is the largest hot desert?", choices: ["Sahara", "Arabian", "Gobi", "Kalahari"] },
+  { category: "Geography", text: "What is the capital of Canada?", choices: ["Ottawa", "Toronto", "Vancouver", "Montreal"] },
+  { category: "Geography", text: "Which continent is the Atacama Desert on?", choices: ["South America", "Africa", "Asia", "Australia"] },
+  { category: "Geography", text: "Which sea lies between Saudi Arabia and Africa?", choices: ["Red Sea", "Arabian Sea", "Black Sea", "Dead Sea"] },
+  { category: "Arts", text: "Who wrote 'Romeo and Juliet'?", choices: ["William Shakespeare", "Charles Dickens", "Jane Austen", "Christopher Marlowe"] },
+  { category: "Arts", text: "Which artist cut off part of his own ear?", choices: ["Vincent van Gogh", "Pablo Picasso", "Claude Monet", "Salvador Dalí"] },
+  { category: "Arts", text: "How many keys does a standard piano have?", choices: ["88", "76", "92", "64"] },
+  { category: "Arts", text: "Which composer wrote 'The Four Seasons'?", choices: ["Antonio Vivaldi", "Johann Sebastian Bach", "Wolfgang Amadeus Mozart", "George Frideric Handel"] },
+  { category: "Arts", text: "Who wrote 'One Hundred Years of Solitude'?", choices: ["Gabriel García Márquez", "Jorge Luis Borges", "Isabel Allende", "Mario Vargas Llosa"] },
+  { category: "Arts", text: "The 'Mona Lisa' hangs in which museum?", choices: ["The Louvre", "The Prado", "The Uffizi", "The British Museum"] },
+  { category: "Arts", text: "Which Japanese art form folds paper into shapes?", choices: ["Origami", "Ikebana", "Haiku", "Kabuki"] },
+  { category: "Arts", text: "Who wrote the novel '1984'?", choices: ["George Orwell", "Aldous Huxley", "Ray Bradbury", "H. G. Wells"] },
+  { category: "Arts", text: "Which instrument has 47 strings and pedals?", choices: ["Concert harp", "Cello", "Lute", "Sitar"] },
+  { category: "Arts", text: "Who painted 'The Starry Night'?", choices: ["Vincent van Gogh", "Edvard Munch", "Paul Cézanne", "Henri Matisse"] },
+  { category: "Sports", text: "How many players are on a football (soccer) team on the field?", choices: ["11", "10", "9", "12"] },
+  { category: "Sports", text: "Which country hosted the 2016 Summer Olympics?", choices: ["Brazil", "China", "United Kingdom", "Japan"] },
+  { category: "Sports", text: "In tennis, what is a score of zero called?", choices: ["Love", "Nil", "Duck", "Zip"] },
+  { category: "Sports", text: "How many rings are on the Olympic flag?", choices: ["5", "4", "6", "7"] },
+  { category: "Sports", text: "Which sport uses the term 'birdie'?", choices: ["Golf", "Tennis", "Cricket", "Baseball"] },
+  { category: "Sports", text: "How long is a marathon, roughly?", choices: ["42.2 km", "40 km", "45.5 km", "38.6 km"] },
+  { category: "Sports", text: "In basketball, how many points is a shot from beyond the arc?", choices: ["3", "2", "4", "1"] },
+  { category: "Sports", text: "Which country won the first FIFA World Cup in 1930?", choices: ["Uruguay", "Brazil", "Italy", "Argentina"] },
+  { category: "Sports", text: "How many squares are on a chessboard?", choices: ["64", "81", "49", "72"] },
+  { category: "Sports", text: "In which sport would you perform a 'slam dunk'?", choices: ["Basketball", "Volleyball", "Rugby", "Handball"] },
+  { category: "Nature", text: "What is the largest mammal on Earth?", choices: ["Blue whale", "African elephant", "Fin whale", "Giraffe"] },
+  { category: "Nature", text: "How many legs does a spider have?", choices: ["8", "6", "10", "12"] },
+  { category: "Nature", text: "What is a baby kangaroo called?", choices: ["Joey", "Kit", "Cub", "Pup"] },
+  { category: "Nature", text: "Which bird is known for its colourful tail display?", choices: ["Peacock", "Flamingo", "Parrot", "Toucan"] },
+  { category: "Nature", text: "What is the fastest land animal?", choices: ["Cheetah", "Pronghorn", "Lion", "Greyhound"] },
+  { category: "Nature", text: "Which tree produces acorns?", choices: ["Oak", "Maple", "Birch", "Beech"] },
+  { category: "Nature", text: "How many hearts does an octopus have?", choices: ["3", "1", "2", "4"] },
+  { category: "Nature", text: "What do bees collect from flowers to make honey?", choices: ["Nectar", "Pollen", "Sap", "Dew"] },
+  { category: "Nature", text: "Which animal is known as the 'ship of the desert'?", choices: ["Camel", "Horse", "Donkey", "Llama"] },
+  { category: "Nature", text: "What is the tallest type of grass?", choices: ["Bamboo", "Sugarcane", "Papyrus", "Pampas grass"] },
+];

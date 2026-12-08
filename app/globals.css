@@ -1,0 +1,74 @@
+/* VOICE: playful game night, a touch of showbiz glamour
+   IDEA: a theatre marquee sign whose lit board holds the question
+   PICTURE: the bulb-framed board itself, with a draining clock ring
+   COLOUR and TYPE: theatre red field, warm cream board, electric teal accent; Bowlby One + DM Sans
+   LAYOUT: modest title strip, the board centred and large, answers in a 2x2 grid that stacks on phones */
+:root{color-scheme:light dark;
+  --bg:light-dark(#8e1326,#3a0710);--bg2:light-dark(#6d0c1c,#26040a);
+  --board:light-dark(#fff6e3,#1d1418);--ink:light-dark(#2a0a10,#fbeedd);--soft:light-dark(#7a5a55,#c9b2a8);
+  --bulb:#ffd66b;--acc:#11c5b5;--acc-ink:#04312d;--good:#16a36b;--bad:#d8384a;--line:light-dark(#ecd9b8,#3e2a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 var(--font-body),system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(120% 70% at 50% 0%,var(--bg) 0%,var(--bg2) 100%);background-attachment:fixed}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 8px;color:#fff6e3}
+.logo{font:400 clamp(26px,5vw,40px)/1.05 var(--font-display),Impact,sans-serif;letter-spacing:.01em;margin:0;
+  text-shadow:0 0 18px rgba(255,214,107,.55)}
+.top p{margin:0;opacity:.85;font-size:15px}
+main{max-width:980px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.marquee{position:relative;padding:22px;border-radius:26px;background:#2b0408;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 3px #c9962f}
+.marquee::before{content:"";position:absolute;inset:7px;border-radius:20px;pointer-events:none;
+  background:radial-gradient(circle,var(--bulb) 0 4px,rgba(255,214,107,.25) 5px,transparent 7px) 0 0/22px 22px;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:10px;
+  animation:chase 1.6s steps(2) infinite}
+@keyframes chase{50%{filter:brightness(.55)}}
+@media(prefers-reduced-motion:reduce){.marquee::before{animation:none}.opt,.fill{transition:none!important}}
+.board{position:relative;background:var(--board);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:440px}
+h2{font:400 clamp(28px,4.4vw,44px)/1.08 var(--font-display),Impact,sans-serif;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.label{font-weight:700;font-size:14px;margin:18px 0 8px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--board);border-color:var(--ink)}
+.go{margin-top:26px;min-height:52px;padding:12px 30px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);
+  font:400 20px/1 var(--font-display),Impact,sans-serif;box-shadow:0 6px 0 #0a8378}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #0a8378}
+.best{margin-top:16px;font-size:14px;color:var(--soft)}
+.hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px;font-size:15px}
+.hud b{font-size:17px}
+.prog{flex:1 1 160px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.clock{position:relative;width:58px;height:58px;flex:none}
+.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:18px}
+.fill{transition:stroke-dashoffset 1s linear,stroke .3s}
+.cat{display:inline-block;font-size:14px;font-weight:700;color:var(--acc-ink);background:var(--acc);padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.q{font:700 clamp(21px,3vw,28px)/1.25 var(--font-body),sans-serif;margin:0 0 22px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;text-align:left;border-radius:14px;
+  border:2px solid var(--line);background:light-dark(#fff,#2a1e23);color:var(--ink);font-size:17px;transition:transform .15s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc)}
+.opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--line);font:700 14px var(--font-body),sans-serif}
+.opt.right{background:var(--good);border-color:var(--good);color:#fff}
+.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.gone{opacity:.25}
+.opt:disabled{cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.ghost{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:700}
+.ghost:disabled{opacity:.4;cursor:default}
+.note{flex:1 1 220px;margin:0;font-weight:500;min-height:1.5em}
+.note.ok{color:var(--good)}.note.no{color:var(--bad)}
+.big{font:400 clamp(56px,12vw,104px)/1 var(--font-display),Impact,sans-serif;margin:6px 0 4px;color:var(--bg)}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:8px 0 20px;color:var(--soft)}
+.stats b{color:var(--ink);font-size:20px;display:block}
+.review{list-style:none;padding:0;margin:0;border-top:2px solid var(--line)}
+.review li{padding:12px 0 12px 34px;border-bottom:1px solid var(--line);position:relative}
+.review li::before{position:absolute;left:4px;top:12px;font-weight:700;font-size:18px}
+.review li.y::before{content:"✓";color:var(--good)}.review li.n::before{content:"✗";color:var(--bad)}
+.review small{display:block;color:var(--soft);font-size:14px}
+.foot{text-align:center;color:#fff6e3;opacity:.7;font-size:13px;margin-top:18px}
+@media(max-width:600px){.marquee{padding:14px;border-radius:20px}.board{min-height:0}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}}
