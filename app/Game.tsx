@@ -10,6 +10,8 @@ import ResultCard from "@/components/ResultCard";
 import ScoreBar from "@/components/ScoreBar";
 
 const ROUND = 5;
+/** The category picker only appears when there is something to pick. */
+const choosable = CATEGORIES.length > 1;
 
 type RoundQuestion = { category: Category; text: string; answer: string; options: string[] };
 
@@ -100,9 +102,11 @@ export default function Game() {
   if (phase === "pick") {
     return (
       <section className="board">
-        <h2>Lights up. Pick your stage.</h2>
-        <p className="lead">Five questions from one category. Tap an answer to see if you got it right.</p>
-        <CategoryPicker options={CATEGORIES} value={category} onChange={pickCategory} />
+        <h2>{choosable ? "Lights up. Pick your stage." : "Lights up. Showtime."}</h2>
+        <p className="lead">
+          Five questions from {choosable ? "one category" : category}. Tap an answer to see if you got it right.
+        </p>
+        {choosable && <CategoryPicker options={CATEGORIES} value={category} onChange={pickCategory} />}
         <button className="go" onClick={start}>Start the show</button>
       </section>
     );
@@ -117,7 +121,7 @@ export default function Game() {
           total={questions.length}
           category={category}
           onPlayAgain={start}
-          onChangeCategory={() => setPhase("pick")}
+          onChangeCategory={choosable ? () => setPhase("pick") : undefined}
           playAgainRef={playAgain}
         />
       </section>

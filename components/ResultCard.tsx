@@ -5,7 +5,8 @@ type Props = {
   total: number;
   category: string;
   onPlayAgain: () => void;
-  onChangeCategory: () => void;
+  /** Leave out to hide the Change category button. */
+  onChangeCategory?: () => void;
   playAgainRef?: Ref<HTMLButtonElement>;
 };
 
@@ -25,7 +26,7 @@ export default function ResultCard({ score, total, category, onPlayAgain, onChan
       <p className="lead">Your final score in {category}.</p>
       <div className="row">
         <button ref={playAgainRef} className="go" style={{ margin: 0 }} onClick={onPlayAgain}>Play again</button>
-        <button className="ghost" onClick={onChangeCategory}>Change category</button>
+        {onChangeCategory && <button className="ghost" onClick={onChangeCategory}>Change category</button>}
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ export default function Home() {
     <>
       <header className="top">
         <h1 className="logo">Marquee Trivia</h1>
-        <p>Five questions. Pick a category. Play.</p>
+        <p>Five questions about cartoons and animation.</p>
       </header>
       <main>
         <div className="marquee">
