@@ -25,4 +25,21 @@ export const QUESTIONS: Question[] = [
   { category: C, text: "What was the first fully computer-animated feature film?", choices: ["Toy Story", "Shrek", "A Bug's Life", "Antz"] },
   { category: C, text: "Who is Simba's father in The Lion King?", choices: ["Mufasa", "Scar", "Rafiki", "Zazu"] },
   { category: C, text: "Who created Tom and Jerry?", choices: ["William Hanna and Joseph Barbera", "Chuck Jones and Tex Avery", "Walt Disney and Ub Iwerks", "Max and Dave Fleischer"] },
+
+  // Disney
+  { category: C, text: "In The Little Mermaid, what is the name of Ariel's crab friend?", choices: ["Sebastian", "Flounder", "Scuttle", "Triton"] },
+  { category: C, text: "Which Disney film is set in the city of Agrabah?", choices: ["Aladdin", "Mulan", "Hercules", "Tarzan"] },
+  { category: C, text: "Who is the sea witch in The Little Mermaid?", choices: ["Ursula", "Maleficent", "Cruella de Vil", "Mother Gothel"] },
+  { category: C, text: "In Beauty and the Beast, what is the name of the candelabra?", choices: ["Lumière", "Cogsworth", "Chip", "Gaston"] },
+  { category: C, text: "What is the name of Elsa's sister in Frozen?", choices: ["Anna", "Belle", "Moana", "Rapunzel"] },
+  { category: C, text: "Which demigod joins Moana on her voyage?", choices: ["Maui", "Hercules", "Tamatoa", "Pua"] },
+  { category: C, text: "What kind of animal is Pumbaa in The Lion King?", choices: ["Warthog", "Meerkat", "Hyena", "Baboon"] },
+  { category: C, text: "In Tangled, what is the name of Rapunzel's chameleon?", choices: ["Pascal", "Maximus", "Flynn", "Heihei"] },
+  { category: C, text: "Which fairy is Peter Pan's companion?", choices: ["Tinker Bell", "Flora", "Merryweather", "Fauna"] },
+  { category: C, text: "In Zootopia, what kind of animal is Judy Hopps?", choices: ["Rabbit", "Fox", "Sloth", "Sheep"] },
+  { category: C, text: "What does Cinderella leave behind at the ball?", choices: ["A glass slipper", "A tiara", "A glove", "A necklace"] },
+  { category: C, text: "Who is the villain in One Hundred and One Dalmatians?", choices: ["Cruella de Vil", "Madame Medusa", "Lady Tremaine", "Ursula"] },
+  { category: C, text: "What is the name of Disney's flying baby elephant?", choices: ["Dumbo", "Babar", "Horton", "Jumbo"] },
+  { category: C, text: "In Up, how does Carl make his house fly?", choices: ["Thousands of balloons", "A hot-air engine", "A giant kite", "Rocket boots"] },
+  { category: C, text: "What is the name of the little dragon who guards Mulan?", choices: ["Mushu", "Cri-Kee", "Khan", "Shan Yu"] },
 ];
