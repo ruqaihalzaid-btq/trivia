@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, QUESTIONS, type Category } from "@/lib/questions";
+import { fetchQuestions, prefetchQuestions } from "@/lib/opentdb";
 import AnswerButton, { type AnswerState } from "@/components/AnswerButton";
 import CategoryPicker from "@/components/CategoryPicker";
 import Mascot from "@/components/Mascot";
@@ -14,7 +15,7 @@ const ROUND = 5;
 /** The category picker only appears when there is something to pick. */
 const choosable = CATEGORIES.length > 1;
 
-type RoundQuestion = { category: Category; text: string; answer: string; options: string[] };
+type RoundQuestion = { category: string; text: string; answer: string; options: string[] };
 
 function shuffle<T>(items: readonly T[]): T[] {
   const a = items.slice();
@@ -25,10 +26,25 @@ function shuffle<T>(items: readonly T[]): T[] {
   return a;
 }
 
-function buildRound(category: Category): RoundQuestion[] {
+/** Offline fallback: a round from the questions bundled with the game. */
+function localRound(category: Category): RoundQuestion[] {
   return shuffle(QUESTIONS.filter((q) => q.category === category))
     .slice(0, ROUND)
     .map((q) => ({ category: q.category, text: q.text, answer: q.choices[0], options: shuffle(q.choices) }));
+}
+
+/** A round from Open Trivia DB, or the local questions if it can't be reached in time. */
+async function loadRound(category: Category): Promise<{ questions: RoundQuestion[]; online: boolean }> {
+  const timeout = AbortSignal.timeout(20000);
+  try {
+    const fetched = await fetchQuestions(ROUND, undefined, timeout);
+    return {
+      questions: fetched.map((q) => ({ category: q.category, text: q.text, answer: q.answer, options: shuffle(q.choices) })),
+      online: true,
+    };
+  } catch {
+    return { questions: localRound(category), online: false };
+  }
 }
 
 export default function Game() {
@@ -38,12 +54,16 @@ export default function Game() {
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [online, setOnline] = useState(true);
   const firstAnswer = useRef<HTMLButtonElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const playAgain = useRef<HTMLButtonElement>(null);
 
   // The last category lives in the browser, so read it after the first render.
+  // Also start fetching questions now, so the first round is ready when the player presses Start.
   useEffect(() => {
+    prefetchQuestions();
     try {
       const saved = localStorage.getItem("mt-cat") as Category | null;
       if (saved && CATEGORIES.includes(saved)) setCategory(saved);
@@ -67,8 +87,13 @@ export default function Game() {
     } catch {}
   }
 
-  function start() {
-    setQuestions(buildRound(category));
+  async function start() {
+    if (loading) return;
+    setLoading(true);
+    const round = await loadRound(category);
+    setLoading(false);
+    setOnline(round.online);
+    setQuestions(round.questions);
     setIndex(0);
     setScore(0);
     setPicked(null);
@@ -111,7 +136,9 @@ export default function Game() {
           Five questions from {choosable ? "one category" : category}. Tap an answer to see if you got it right.
         </p>
         {choosable && <CategoryPicker options={CATEGORIES} value={category} onChange={pickCategory} />}
-        <button className="go" onClick={start}>Start the show</button>
+        <button className="go" onClick={start} disabled={loading} aria-busy={loading}>
+          {loading ? "Loading questions…" : "Start the show"}
+        </button>
       </section>
     );
   }
@@ -125,6 +152,7 @@ export default function Game() {
           total={questions.length}
           category={category}
           onPlayAgain={start}
+          loading={loading}
           onChangeCategory={choosable ? () => setPhase("pick") : undefined}
           playAgainRef={playAgain}
         />
@@ -155,6 +183,9 @@ export default function Game() {
           />
         ))}
       </QuestionCard>
+      {!online && index === 0 && !answered && (
+        <p className="offline">Couldn't reach Open Trivia DB, so this round uses the game's own questions.</p>
+      )}
       <div className="row">
         <Feedback correct={correct} answer={question.answer} />
         {answered && (

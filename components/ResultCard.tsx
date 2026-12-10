@@ -6,6 +6,8 @@ type Props = {
   total: number;
   category: string;
   onPlayAgain: () => void;
+  /** True while the next round is being fetched. */
+  loading?: boolean;
   /** Leave out to hide the Change category button. */
   onChangeCategory?: () => void;
   playAgainRef?: Ref<HTMLButtonElement>;
@@ -19,7 +21,7 @@ function verdict(score: number, total: number) {
 }
 
 /** End-of-round screen: verdict, final score and Play again. */
-export default function ResultCard({ score, total, category, onPlayAgain, onChangeCategory, playAgainRef }: Props) {
+export default function ResultCard({ score, total, category, onPlayAgain, loading, onChangeCategory, playAgainRef }: Props) {
   return (
     <div className="result">
       <Mascot mood={score >= total / 2 ? "happy" : "sad"} size={150} />
@@ -29,7 +31,9 @@ export default function ResultCard({ score, total, category, onPlayAgain, onChan
         <p className="lead">Your final score in {category}.</p>
       </div>
       <div className="row">
-        <button ref={playAgainRef} className="go" style={{ margin: 0 }} onClick={onPlayAgain}>Play again</button>
+        <button ref={playAgainRef} className="go" style={{ margin: 0 }} onClick={onPlayAgain} disabled={loading} aria-busy={loading}>
+          {loading ? "Loading…" : "Play again"}
+        </button>
         {onChangeCategory && <button className="ghost" onClick={onChangeCategory}>Change category</button>}
       </div>
     </div>
