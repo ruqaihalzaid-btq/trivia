@@ -1,6 +1,6 @@
 /* VOICE: playful game night, a touch of showbiz glamour
    IDEA: a theatre marquee sign whose lit board holds the question
-   PICTURE: the bulb-framed board itself, with a score pill that stays in view
+   PICTURE: the bulb-framed board in 3D, tilting toward the mouse, with Popper the popcorn mascot reacting to answers
    COLOUR and TYPE: theatre red field, warm cream board, electric teal accent; Bowlby One + DM Sans
    LAYOUT: modest title strip, the board centred and large, answers in a 2x2 grid that stacks on phones */
 :root{color-scheme:light dark;
@@ -17,18 +17,36 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
   max-width:980px;margin:0 auto;padding:20px max(4vw,16px) 8px;color:#fff6e3}
 .logo{font:400 clamp(26px,5vw,40px)/1.05 var(--font-display),Impact,sans-serif;letter-spacing:.01em;margin:0;
-  text-shadow:0 0 18px rgba(255,214,107,.55)}
+  text-shadow:0 1px 0 #f0c75a,0 2px 0 #e0b04a,0 3px 0 #c9962f,0 4px 0 #a87a22,0 5px 0 #8a6219,0 8px 12px rgba(0,0,0,.5),0 0 22px rgba(255,214,107,.45)}
 .top p{margin:0;opacity:.85;font-size:15px}
-main{max-width:980px;margin:0 auto;padding:8px max(4vw,16px) 40px}
-.marquee{position:relative;padding:22px;border-radius:26px;background:#2b0408;
-  box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 3px #c9962f}
+main{max-width:980px;margin:0 auto;padding:8px max(4vw,16px) 40px;perspective:1600px}
+/* 3D: the sign tilts toward the mouse (Tilt sets --rx/--ry) and the board floats in front of the frame */
+.marquee{position:relative;padding:22px;border-radius:26px;background:#2b0408;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out;
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 14px 0 -4px #1a0205,inset 0 0 0 3px #c9962f}
 .marquee::before{content:"";position:absolute;inset:7px;border-radius:20px;pointer-events:none;
   background:radial-gradient(circle,var(--bulb) 0 4px,rgba(255,214,107,.25) 5px,transparent 7px) 0 0/22px 22px;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:10px;
   animation:chase 1.6s steps(2) infinite}
 @keyframes chase{50%{filter:brightness(.55)}}
-@media(prefers-reduced-motion:reduce){.marquee::before{animation:none}.opt,.prog i{transition:none!important}}
-.board{position:relative;background:var(--board);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:440px}
+@media(prefers-reduced-motion:reduce){.marquee::before{animation:none}.opt,.prog i,.marquee{transition:none!important}
+  .qcard,.opt.right,.mascot{animation:none!important}}
+.board{position:relative;background:var(--board);border-radius:14px;padding:clamp(20px,4vw,40px);min-height:440px;
+  transform:translateZ(24px);perspective:1200px;box-shadow:0 18px 30px -12px rgba(0,0,0,.55)}
+.qcard{transform-origin:50% 0;animation:flip-in .55s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes flip-in{from{transform:rotateX(-75deg);opacity:0}}
+.qhead{display:flex;align-items:flex-start;gap:16px}
+.qhead>div{flex:1}
+.hero{display:flex;align-items:center;gap:20px;margin-bottom:6px}
+.result{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.result>div{flex:1 1 260px}
+/* Popper the mascot: bobs while waiting, jumps when right, shakes when wrong */
+.mascot{flex:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25));animation:bob 2.4s ease-in-out infinite}
+.mascot-happy{animation:hop .6s ease-out 2}
+.mascot-sad{animation:shake .5s ease-in-out}
+@keyframes bob{50%{transform:translateY(-6px) rotateY(14deg)}}
+@keyframes hop{40%{transform:translateY(-16px) rotate(-6deg) scale(1.06)}}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 h2{font:400 clamp(28px,4.4vw,44px)/1.08 var(--font-display),Impact,sans-serif;margin:0 0 10px;text-wrap:balance}
 .lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
 .label{font-weight:700;font-size:14px;margin:18px 0 8px;color:var(--soft)}
@@ -36,7 +54,7 @@ h2{font:400 clamp(28px,4.4vw,44px)/1.08 var(--font-display),Impact,sans-serif;ma
 .chip{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font-weight:500}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--board);border-color:var(--ink)}
 .go{margin-top:26px;min-height:52px;padding:12px 30px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);
-  font:400 20px/1 var(--font-display),Impact,sans-serif;box-shadow:0 6px 0 #0a8378}
+  font:400 20px/1 var(--font-display),Impact,sans-serif;box-shadow:0 6px 0 #0a8378,0 10px 14px -4px rgba(0,0,0,.35)}
 .go:active{transform:translateY(3px);box-shadow:0 3px 0 #0a8378}
 .hud{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px;font-size:15px}
 .hud b{font-size:17px}
@@ -45,13 +63,17 @@ h2{font:400 clamp(28px,4.4vw,44px)/1.08 var(--font-display),Impact,sans-serif;ma
 .cat{display:inline-block;font-size:14px;font-weight:700;color:var(--acc-ink);background:var(--acc);padding:3px 12px;border-radius:999px;margin-bottom:12px}
 .q{font:700 clamp(21px,3vw,28px)/1.25 var(--font-body),sans-serif;margin:0 0 22px;text-wrap:balance}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.opt{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;text-align:left;border-radius:14px;
-  border:2px solid var(--line);background:light-dark(#fff,#2a1e23);color:var(--ink);font-size:17px;transition:transform .15s,background .2s}
-.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc)}
+/* answers are raised keys: a solid side underneath, pressed down when tapped */
+.opt{--side:light-dark(#dcc49a,#120b0e);display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 16px;text-align:left;border-radius:14px;
+  border:2px solid var(--line);background:light-dark(#fff,#2a1e23);color:var(--ink);font-size:17px;
+  box-shadow:0 6px 0 var(--side),0 10px 14px -6px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s,background .2s}
+.opt:hover:not(:disabled){transform:translateY(-2px);border-color:var(--acc);box-shadow:0 8px 0 var(--side),0 14px 18px -6px rgba(0,0,0,.3)}
+.opt:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--side)}
 .opt kbd{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--line);font:700 14px var(--font-body),sans-serif}
-.opt.right{background:var(--good);border-color:var(--good);color:#fff}
-.opt.wrong{background:var(--bad);border-color:var(--bad);color:#fff}
-.opt.dim{opacity:.45}
+.opt.right{--side:#09593a;background:var(--good);border-color:var(--good);color:#fff;animation:spin-y .6s ease-out}
+.opt.wrong{--side:#7f1726;background:var(--bad);border-color:var(--bad);color:#fff;transform:translateY(4px);box-shadow:0 2px 0 var(--side)}
+@keyframes spin-y{from{transform:rotateX(0)}to{transform:rotateX(360deg)}}
+.opt.dim{opacity:.45;box-shadow:0 2px 0 var(--side)}
 .opt.right kbd,.opt.wrong kbd{background:rgba(255,255,255,.22)}
 .score-pill{margin-left:auto;padding:4px 14px;border-radius:999px;background:var(--ink);color:var(--board)}
 .score-pill b{font-size:18px}
@@ -63,4 +85,5 @@ h2{font:400 clamp(28px,4.4vw,44px)/1.08 var(--font-display),Impact,sans-serif;ma
 .note.ok{color:var(--good-text)}.note.no{color:var(--bad-text)}
 .big{font:400 clamp(56px,12vw,104px)/1 var(--font-display),Impact,sans-serif;margin:6px 0 4px;color:var(--score)}
 .foot{text-align:center;color:#fff6e3;opacity:.7;font-size:13px;margin-top:18px}
-@media(max-width:600px){.marquee{padding:14px;border-radius:20px}.board{min-height:0}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}}
+@media(max-width:600px){.marquee{padding:14px;border-radius:20px}.board{min-height:0}.opts{grid-template-columns:minmax(0,1fr)}.opt{min-height:56px}
+  .qhead .mascot{width:64px;height:75px}.hero .mascot{width:90px;height:105px}.result .mascot{width:110px;height:128px}}

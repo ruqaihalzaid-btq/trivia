@@ -1,4 +1,5 @@
 import type { Ref } from "react";
+import Mascot from "./Mascot";
 
 type Props = {
   score: number;
@@ -20,10 +21,13 @@ function verdict(score: number, total: number) {
 /** End-of-round screen: verdict, final score and Play again. */
 export default function ResultCard({ score, total, category, onPlayAgain, onChangeCategory, playAgainRef }: Props) {
   return (
-    <div>
-      <h2>{verdict(score, total)}</h2>
-      <div className="big">{score} / {total}</div>
-      <p className="lead">Your final score in {category}.</p>
+    <div className="result">
+      <Mascot mood={score >= total / 2 ? "happy" : "sad"} size={150} />
+      <div>
+        <h2>{verdict(score, total)}</h2>
+        <div className="big">{score} / {total}</div>
+        <p className="lead">Your final score in {category}.</p>
+      </div>
       <div className="row">
         <button ref={playAgainRef} className="go" style={{ margin: 0 }} onClick={onPlayAgain}>Play again</button>
         {onChangeCategory && <button className="ghost" onClick={onChangeCategory}>Change category</button>}

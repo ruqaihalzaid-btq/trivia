@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, QUESTIONS, type Category } from "@/lib/questions";
 import AnswerButton, { type AnswerState } from "@/components/AnswerButton";
 import CategoryPicker from "@/components/CategoryPicker";
+import Mascot from "@/components/Mascot";
 import Feedback from "@/components/Feedback";
 import QuestionCard from "@/components/QuestionCard";
 import ResultCard from "@/components/ResultCard";
@@ -102,7 +103,10 @@ export default function Game() {
   if (phase === "pick") {
     return (
       <section className="board">
-        <h2>{choosable ? "Lights up. Pick your stage." : "Lights up. Showtime."}</h2>
+        <div className="hero">
+          <Mascot mood="happy" size={130} />
+          <h2>{choosable ? "Lights up. Pick your stage." : "Lights up. Showtime."}</h2>
+        </div>
         <p className="lead">
           Five questions from {choosable ? "one category" : category}. Tap an answer to see if you got it right.
         </p>
@@ -138,7 +142,7 @@ export default function Game() {
   return (
     <section className="board">
       <ScoreBar current={index + 1} total={questions.length} score={score} />
-      <QuestionCard category={question.category} text={question.text}>
+      <QuestionCard key={index} category={question.category} text={question.text} mood={correct === null ? "idle" : correct ? "happy" : "sad"}>
         {question.options.map((o, k) => (
           <AnswerButton
             key={`${index}-${k}`}
